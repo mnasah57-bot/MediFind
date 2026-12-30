@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e4f2ec">
 <link rel="apple-touch-icon" href="icon-maskable.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0f2433;
@@ -1306,6 +1307,28 @@ input.rowtick{-webkit-appearance:none;appearance:none;width:24px;height:24px;mar
 input.rowtick::after{content:"✕";color:#fff;font:800 13px/1 system-ui,sans-serif}
 input.rowtick:checked{background:#0d7a5f}
 input.rowtick:checked::after{content:"✓";font-size:15px}
+
+/* Wordmark */
+.brandname{font-family:Sora,Figtree,system-ui,sans-serif;font-size:29px;font-weight:800;letter-spacing:-1.2px;color:#0a3f32}
+.brandname span{background:linear-gradient(100deg,#0f8a6b,#9a7422);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font-weight:600;font-size:12px;margin-top:5px;display:flex;align-items:center;gap:6px}
+.tagline::before{content:"";width:18px;height:2px;border-radius:2px;background:#c9a24c}
+/* Smooth scrolling and actions */
+html{scroll-behavior:smooth}
+body{background-attachment:scroll}
+button,input,label{touch-action:manipulation}
+.sheet,.suggestions{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body:has(.modalback.show){overflow:hidden}
+.toolbar,.modalback{backdrop-filter:none}
+.drug{content-visibility:auto;contain-intrinsic-size:auto 64px}
+button,.drug,.diritem{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s,border-color .18s,box-shadow .18s,opacity .18s}
+.drug:active,.more-btn:active,.diritem:active,.nav:active,.mode:active{transform:scale(.97)}
+@media(hover:none){.drug:hover,.more-btn:hover{transform:none}.drug:active,.more-btn:active{transform:scale(.97)}}
+.modalback.show{animation:fade .2s ease}
+.sheet{animation:up .32s cubic-bezier(.2,.85,.2,1)}
+.page.active{animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -1382,16 +1405,16 @@ input.rowtick:checked::after{content:"✓";font-size:15px}
         <div class="logo" aria-hidden="true">
           <!-- Premium Leaf + Glossy Capsule Emblem -->
           <svg viewBox="0 0 64 64" fill="none">
-<defs><linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22a082"/><stop offset="1" stop-color="#0a5443"/></linearGradient></defs>
-<rect x="3" y="3" width="58" height="58" rx="19" fill="url(#logoBg)"/>
-<rect x="6" y="6" width="52" height="52" rx="16" stroke="#e8cf8e" stroke-width="1.2"/>
-<path d="M37 37 L48 48" stroke="#e8cf8e" stroke-width="6" stroke-linecap="round"/>
-<circle cx="28" cy="28" r="15" fill="#fff" stroke="#e8cf8e" stroke-width="2.5"/>
-<g transform="rotate(-45 28 28)"><rect x="18" y="23" width="20" height="10" rx="5" fill="#bfe5d6"/><path d="M28 23H23a5 5 0 0 0 0 10h5Z" fill="#0d6350"/></g>
+<defs><linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#23b892"/><stop offset=".55" stop-color="#0d6f57"/><stop offset="1" stop-color="#063b30"/></linearGradient>
+<linearGradient id="logoGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeeb8"/><stop offset="1" stop-color="#d2a645"/></linearGradient></defs>
+<rect x="2" y="2" width="60" height="60" rx="20" fill="url(#logoBg)"/>
+<path d="M38 38 L49 49" stroke="url(#logoGold)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="28" cy="28" r="15.5" stroke="#fff" stroke-width="4.5"/>
+<g transform="rotate(-45 28 28)"><rect x="18.5" y="23.5" width="19" height="9" rx="4.5" fill="#fff"/><path d="M28 23.5h5a4.5 4.5 0 0 1 0 9h-5z" fill="url(#logoGold)"/></g>
 </svg>
         </div>
         <div>
-          <div class="brandname">MediFind</div>
+          <div class="brandname">Medi<span>Find</span></div>
           <div class="tagline">Find • Check • Choose</div>
         </div>
       </div>
